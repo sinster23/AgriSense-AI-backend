@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs').promises;
 const config = require('../config');
 
-const uploadsDir = path.join(__dirname, '../../', config.UPLOAD_DIR);
+const uploadsDir = path.join(process.cwd(), config.UPLOAD_DIR);
 
 // Create uploads directory
 async function ensureUploadDir() {
