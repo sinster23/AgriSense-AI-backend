@@ -4,14 +4,14 @@ const path = require('path');
 const config = require('./config');
 const analysisRoutes = require('./routes/analysisRoutes');
 const errorHandler = require('./middleware/errorHandler');
-const { ensureUploadDir } = require('./utils/fileHandler');
+const { ensureUploadDir, uploadsDir } = require('./utils/fileHandler');
 
 const app = express();
 
 // Middleware
 app.use(cors());
 app.use(express.json());
-app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+app.use('/uploads', express.static(uploadsDir));
 
 // Routes
 app.use('/api', analysisRoutes);
